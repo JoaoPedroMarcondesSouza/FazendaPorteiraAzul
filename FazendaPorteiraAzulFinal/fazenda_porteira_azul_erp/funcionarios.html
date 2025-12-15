@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Funcionários | Fazenda Porteira Azul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+<img src="assets/logo.jpg">
+<a href="menu.html">🏠 Dashboard</a>
+<a href="funcionarios.html">👷 Funcionários</a>
+<a href="machines.html">🚜 Maquinário</a>
+<a href="plantio.html">🌱 Plantio</a>
+<a href="estoque.html">📦 Estoque</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<h3>Cadastro de Funcionários</h3>
+
+<input id="nome" placeholder="Nome">
+<input id="cargo" placeholder="Cargo">
+<select id="cultura">
+    <option>Soja</option>
+    <option>Milho</option>
+    <option>Café</option>
+</select>
+<input id="salario" placeholder="Salário (R$)" type="number">
+
+<button onclick="add()">Adicionar Funcionário</button>
+</div>
+
+<div class="card">
+<h3>Funcionários Ativos</h3>
+<table id="t"></table>
+</div>
+
+</div>
+
+<script>
+let funcs = JSON.parse(localStorage.funcionarios || "[]")
+
+function add(){
+    funcs.push({
+        nome:nome.value,
+        cargo:cargo.value,
+        cultura:cultura.value,
+        carga:"44h",
+        salario:salario.value
+    })
+    localStorage.funcionarios = JSON.stringify(funcs)
+    listar()
+}
+
+function listar(){
+    t.innerHTML='<tr><th>Nome</th><th>Cargo</th><th>Cultura</th><th>Carga</th></tr>'
+    funcs.forEach(f=>{
+        t.innerHTML+=`<tr>
+            <td>${f.nome}</td>
+            <td>${f.cargo}</td>
+            <td>${f.cultura}</td>
+            <td>${f.carga}</td>
+        </tr>`
+    })
+}
+listar()
+</script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Estoque | Fazenda Porteira Azul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <img src="assets/logo.jpg">
+    <a href="menu.html">🏠 Dashboard</a>
+    <a href="funcionarios.html">👷 Funcionários</a>
+    <a href="machines.html">🚜 Maquinário</a>
+    <a href="plantio.html">🌱 Plantio</a>
+    <a href="estoque.html">📦 Estoque</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<h3>Cadastro de Armazenagem</h3>
+
+<select id="produto">
+    <option value="">Produto</option>
+    <option>Soja</option>
+    <option>Milho</option>
+    <option>Café</option>
+</select>
+
+<input id="qtd" placeholder="Quantidade (Sacas)" type="number">
+
+<select id="qualidade">
+    <option value="">Qualidade</option>
+    <option>Tipo 1</option>
+    <option>Tipo 2</option>
+    <option>Tipo 3</option>
+</select>
+
+<input id="local" placeholder="Local de Armazenagem">
+
+<button onclick="add()">Registrar Estoque</button>
+</div>
+
+<div class="card">
+<h3>Estoque Atual</h3>
+<table id="t"></table>
+</div>
+
+<div class="card">
+<h3>Resumo</h3>
+<p>Total armazenado: <strong id="total">0</strong> sacas</p>
+</div>
+
+</div>
+
+<script>
+let estoque = JSON.parse(localStorage.estoque || "[]")
+
+function add(){
+    estoque.push({
+        produto:produto.value,
+        qtd:Number(qtd.value),
+        qualidade:qualidade.value,
+        local:local.value
+    })
+    localStorage.estoque = JSON.stringify(estoque)
+    listar()
+}
+
+function listar(){
+    let soma=0
+    t.innerHTML='<tr><th>Produto</th><th>Sacas</th><th>Qualidade</th><th>Local</th></tr>'
+    estoque.forEach(e=>{
+        soma+=e.qtd
+        t.innerHTML+=`<tr>
+            <td>${e.produto}</td>
+            <td>${e.qtd}</td>
+            <td>${e.qualidade}</td>
+            <td>${e.local}</td>
+        </tr>`
+    })
+    total.innerText=soma
+}
+listar()
+</script>
+
+</body>
+</html>

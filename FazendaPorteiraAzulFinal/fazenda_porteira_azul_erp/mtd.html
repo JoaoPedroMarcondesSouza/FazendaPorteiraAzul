@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>MTD | Fazenda Porteira Azul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+<img src="assets/logo.jpg">
+<a href="menu.html">🏠 Dashboard</a>
+<a href="funcionarios.html">👷 Funcionários</a>
+<a href="machines.html">🚜 Maquinário</a>
+<a href="plantio.html">🌱 Plantio</a>
+<a href="estoque.html">📦 Estoque</a>
+<a href="mtd.html">📊 MTD</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<h3>Análise de Venda</h3>
+
+<select id="produto">
+    <option>Soja</option>
+    <option>Milho</option>
+    <option>Café</option>
+</select>
+
+<input id="custo" type="number" placeholder="Custo por saca (R$)">
+<input id="preco" type="number" placeholder="Preço de mercado (R$)">
+<input id="margem" type="number" placeholder="Margem desejada (%)">
+
+<button onclick="analisar()">Analisar</button>
+</div>
+
+<div class="card">
+<h3>Resultado</h3>
+<p id="equilibrio"></p>
+<p id="lucro"></p>
+<p id="decisao"></p>
+</div>
+
+</div>
+
+<script>
+function analisar(){
+const custo=+custoInput.value
+const preco=+precoInput.value
+const margem=+margemInput.value
+
+const ideal=custo*(1+margem/100)
+
+equilibrio.innerText="Ponto de equilíbrio: R$ "+custo.toFixed(2)
+lucro.innerText="Preço ideal: R$ "+ideal.toFixed(2)
+decisao.innerText = preco>=ideal
+? "✅ Momento ideal para venda"
+: "⏳ Aguardar melhores preços"
+}
+
+const custoInput=document.getElementById("custo")
+const precoInput=document.getElementById("preco")
+const margemInput=document.getElementById("margem")
+const equilibrio=document.getElementById("equilibrio")
+const lucro=document.getElementById("lucro")
+const decisao=document.getElementById("decisao")
+</script>
+
+</body>
+</html>

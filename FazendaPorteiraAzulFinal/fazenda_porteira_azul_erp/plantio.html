@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Plantio | Fazenda Porteira Azul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+<img src="assets/logo.jpg">
+<a href="menu.html">🏠 Dashboard</a>
+<a href="funcionarios.html">👷 Funcionários</a>
+<a href="machines.html">🚜 Maquinário</a>
+<a href="plantio.html">🌱 Plantio</a>
+<a href="estoque.html">📦 Estoque</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<h3>Cadastrar Cultura</h3>
+
+<input id="nome" placeholder="Cultura">
+<input id="area" type="number" placeholder="Área (ha)">
+<input id="custo" type="number" placeholder="Custo por ha (R$)">
+<input id="prod" type="number" placeholder="Produção estimada (sacas)">
+
+<button onclick="add()">Salvar Cultura</button>
+</div>
+
+<div class="card">
+<h3>Culturas Ativas</h3>
+<table id="t"></table>
+</div>
+
+</div>
+
+<script>
+let plantio=JSON.parse(localStorage.plantio||"[]")
+
+function add(){
+plantio.push({
+nome:nome.value,
+area:area.value,
+custo:custo.value*area.value,
+prod:prod.value
+})
+localStorage.plantio=JSON.stringify(plantio)
+listar()
+}
+
+function listar(){
+t.innerHTML='<tr><th>Cultura</th><th>Área</th><th>Custo Total</th><th>Produção</th></tr>'
+plantio.forEach(p=>{
+t.innerHTML+=`<tr>
+<td>${p.nome}</td>
+<td>${p.area} ha</td>
+<td>R$ ${p.custo}</td>
+<td>${p.prod} sacas</td>
+</tr>`
+})
+}
+listar()
+</script>
+
+</body>
+</html>

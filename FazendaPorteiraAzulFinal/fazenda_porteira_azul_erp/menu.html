@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard | Fazenda Porteira Azul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <img src="assets/logo.jpg">
+    <a href="menu.html">🏠 Dashboard</a>
+    <a href="funcionarios.html">👷 Funcionários</a>
+    <a href="machines.html">🚜 Maquinário</a>
+    <a href="plantio.html">🌱 Plantio</a>
+    <a href="estoque.html">📦 Estoque</a>
+    <a href="mtd.html">📊 MTD</a>
+    <a href="login.html">🚪 Sair</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+    <h2>Dashboard Geral</h2>
+    <p>Visão consolidada da Fazenda Porteira Azul</p>
+</div>
+
+<div class="card">
+    <h3>Indicadores Gerais</h3>
+    <p>👷 Funcionários: <strong id="f"></strong></p>
+    <p>🚜 Máquinas: <strong id="m"></strong></p>
+    <p>🌱 Culturas Ativas: <strong id="c"></strong></p>
+    <p>📦 Total em Estoque: <strong id="e"></strong> sacas</p>
+</div>
+
+</div>
+
+<script>
+const f = JSON.parse(localStorage.funcionarios||"[]").length
+const m = JSON.parse(localStorage.maquinas||"[]").length
+const c = JSON.parse(localStorage.plantio||"[]").length
+const e = JSON.parse(localStorage.estoque||"[]").reduce((s,x)=>s+x.qtd,0)
+
+document.getElementById("f").innerText=f
+document.getElementById("m").innerText=m
+document.getElementById("c").innerText=c
+document.getElementById("e").innerText=e
+</script>
+
+</body>
+</html>

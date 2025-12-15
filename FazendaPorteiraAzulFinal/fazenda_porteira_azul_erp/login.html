@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Fazenda Porteira Azul</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1c4a7e,#3a6b9f);
+}
+
+.login-box{
+    background:#fff;
+    width:100%;
+    max-width:420px;
+    padding:40px 35px;
+    border-radius:14px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+    animation:fade .8s ease;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(-20px)}
+    to{opacity:1;transform:none}
+}
+
+.login-box img{
+    width:120px;
+    display:block;
+    margin:0 auto 15px;
+}
+
+.login-box h2{
+    text-align:center;
+    color:#1c4a7e;
+    margin-bottom:5px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#555;
+    margin-bottom:25px;
+    font-size:.95em;
+}
+
+.login-box label{
+    font-weight:bold;
+    font-size:.9em;
+    color:#333;
+}
+
+.login-box input{
+    width:100%;
+    padding:13px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    margin:8px 0 18px;
+    font-size:1em;
+}
+
+.login-box input:focus{
+    outline:none;
+    border-color:#1c4a7e;
+    box-shadow:0 0 6px rgba(28,74,126,.3);
+}
+
+.login-box button{
+    width:100%;
+    padding:14px;
+    background:#1c4a7e;
+    border:none;
+    color:#fff;
+    font-size:1.1em;
+    font-weight:600;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-box button:hover{
+    background:#16385f;
+}
+
+.login-box .links{
+    margin-top:15px;
+    text-align:center;
+}
+
+.login-box .links a{
+    color:#1c4a7e;
+    text-decoration:none;
+    font-size:.9em;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <img src="assets/logo.jpg">
+    <h2>Fazenda Porteira Azul</h2>
+    <p>Sistema de Gestão Agrícola</p>
+
+    <label>Usuário</label>
+    <input id="u" placeholder="Digite seu usuário">
+
+    <label>Senha</label>
+    <input id="s" type="password" placeholder="Digite sua senha">
+
+    <button onclick="login()">Entrar</button>
+
+    <div class="links">
+        <a href="register.html">Criar conta</a>
+    </div>
+</div>
+
+<script>
+function login(){
+    if(u.value===localStorage.usuario && s.value===localStorage.senha)
+        location='menu.html'
+    else
+        alert('Usuário ou senha inválidos')
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Maquinário | Fazenda Porteira Azul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+<img src="assets/logo.jpg">
+<a href="menu.html">🏠 Dashboard</a>
+<a href="funcionarios.html">👷 Funcionários</a>
+<a href="machines.html">🚜 Maquinário</a>
+<a href="plantio.html">🌱 Plantio</a>
+<a href="estoque.html">📦 Estoque</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<h3>Cadastro de Máquinas</h3>
+
+<input id="desc" placeholder="Descrição da Máquina">
+
+<select id="cultura">
+    <option>Soja</option>
+    <option>Milho</option>
+    <option>Café</option>
+</select>
+
+<input id="horas" placeholder="Horas Trabalhadas" type="number">
+<input id="comb" placeholder="Consumo (Litros)" type="number">
+
+<button onclick="add()">Cadastrar Máquina</button>
+</div>
+
+<div class="card">
+<h3>Máquinas Registradas</h3>
+<table id="t"></table>
+</div>
+
+</div>
+
+<script>
+let maq = JSON.parse(localStorage.maquinas || "[]")
+
+function add(){
+    maq.push({
+        desc:desc.value,
+        cultura:cultura.value,
+        horas:horas.value,
+        comb:comb.value
+    })
+    localStorage.maquinas = JSON.stringify(maq)
+    listar()
+}
+
+function listar(){
+    t.innerHTML='<tr><th>Máquina</th><th>Cultura</th><th>Horas</th><th>Combustível</th></tr>'
+    maq.forEach(m=>{
+        t.innerHTML+=`<tr>
+            <td>${m.desc}</td>
+            <td>${m.cultura}</td>
+            <td>${m.horas}h</td>
+            <td>${m.comb}L</td>
+        </tr>`
+    })
+}
+listar()
+</script>
+
+</body>
+</html>
